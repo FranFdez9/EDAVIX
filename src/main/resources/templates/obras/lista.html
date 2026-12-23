@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,9 @@
         .navegacion { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
         .navegacion a { font-size: 14px; }
         .navegacion a:hover { color: #adb5bd; }
+        .form-logout { margin: 0; }
+        .boton-logout { background: none; border: none; padding: 0; color: #f1aeb5; font-size: 14px; font-family: Arial, sans-serif; cursor: pointer; }
+        .boton-logout:hover { color: #dc3545; }
         main { padding-top: 45px; padding-bottom: 40px; }
         .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         h1 { margin: 0 0 8px; font-size: 28px; }
@@ -49,11 +52,22 @@
         <div class="navegacion">
             <a th:href="@{/avisos}" th:text="#{nav.avisos}">Gestión de avisos</a>
             <a th:href="@{/obras}" th:text="#{nav.obras}">Gestión de obras</a>
+            <!-- Texto bienvenida (solo autenticado) -->
+            <span sec:authorize="isAuthenticated()">
+                <span th:text="#{nav.bienvenido}">Bienvenido,</span>
+                <strong sec:authentication="name"></strong>
+            </span>
             <span>
                 <a th:href="@{/obras(lang='es')}" th:text="#{idioma.es}">ES</a>
                 |
                 <a th:href="@{/obras(lang='en')}" th:text="#{idioma.en}">EN</a>
             </span>
+            <!-- Botón de Login (solo si NO autenticado) -->
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+            <!-- Botón de Logout (solo autenticado) -->
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="form-logout">
+                <button type="submit" class="boton-logout" th:text="#{nav.logout}">Cerrar sesión</button>
+            </form>
         </div>
     </div>
 </nav>

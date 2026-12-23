@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.iesalixar.daw2.franfernandez.obra_aviso_webapp.dto.AvisoDTO;
 import org.iesalixar.daw2.franfernandez.obra_aviso_webapp.service.AvisoService;
 import org.iesalixar.daw2.franfernandez.obra_aviso_webapp.service.ObraService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -101,6 +102,7 @@ public class AvisoController {
     }
 
     // ELIMINAR AVISO
+    @PreAuthorize("hasRole('ADMINISTRADOR')") // Solo los administradores pueden eliminar
     @PostMapping("/avisos/{id}/eliminar")
     public String eliminarAviso(@PathVariable Long id) {
         avisoService.deleteById(id);

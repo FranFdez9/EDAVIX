@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.iesalixar.daw2.franfernandez.obra_aviso_webapp.dto.ObraDTO;
 import org.iesalixar.daw2.franfernandez.obra_aviso_webapp.service.ObraService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -95,6 +96,7 @@ public class ObraController {
     }
 
     // ELIMINAR OBRA
+    @PreAuthorize("hasRole('ADMINISTRADOR')") // Solo los administradores pueden eliminar
     @PostMapping("/obras/{id}/eliminar")
     public String eliminarObra(@PathVariable Long id) {
         obraService.deleteById(id);
